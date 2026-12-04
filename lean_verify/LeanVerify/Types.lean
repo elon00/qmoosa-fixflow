@@ -1,12 +1,9 @@
+-- Grounded in qmoosa-fixflow (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol, scripts/rea_inspector.py)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def qmoosa_fixflowUnitCostWei : Nat := 100000
+def qmoosa_fixflowMaxCap : Nat := 10000
+def qmoosa_fixflowDecimals : Nat := 18
+inductive QmoosaFixflowErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
